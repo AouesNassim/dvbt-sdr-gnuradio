@@ -1,0 +1,6 @@
+# Video and I/Q files are large and may be copyrighted
+*.ts
+*.cfile
+__pycache__/
+dvbt_tx_8k.py
+dvbt_rx_8k.py
