@@ -1,16 +1,17 @@
 options:
   parameters:
     author: ''
+    catch_exceptions: 'True'
     category: Custom
     cmake_opt: ''
-    comment: Rebuilt from the project report. Based on the GNU Radio gr-dtv example dvbt_rx_8k.grc (GPL-3.0-or-later).
+    comment: ''
     copyright: ''
     description: ''
     gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
     hier_block_src_path: '.:'
-    id: dvbt_rx_8k
+    id: dvbt_rx_demo_8k
     max_nouts: '0'
     output_language: python
     placement: (0,0)
@@ -21,19 +22,26 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: DVB-T receiver, 8K, 16-QAM, file input
+    title: ''
     window_size: 1280, 1024
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [8, 11]
     rotation: 0
     state: enabled
+
 blocks:
 - name: center_freq
   id: variable
   parameters:
     comment: ''
-    value: 2.48e9
+    value: 248e7
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [176, 12]
     rotation: 0
     state: enabled
@@ -43,6 +51,9 @@ blocks:
     comment: ''
     value: (4000000.0 * 8) / 7
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [8, 75]
     rotation: 0
     state: enabled
@@ -58,6 +69,9 @@ blocks:
     unbuffered: 'False'
     vlen: '1'
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [1080, 484]
     rotation: 0
     state: enabled
@@ -77,7 +91,10 @@ blocks:
     type: complex
     vlen: '1'
   states:
-    coordinate: [128, 76.0]
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [136, 96.0]
     rotation: 180
     state: enabled
 - name: blocks_throttle2_0
@@ -98,7 +115,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [128, 188.0]
+    coordinate: [112, 264.0]
     rotation: 0
     state: enabled
 - name: blocks_vector_to_stream_0
@@ -113,6 +130,9 @@ blocks:
     type: complex
     vlen: '1'
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [904, 200.0]
     rotation: 180
     state: disabled
@@ -128,6 +148,9 @@ blocks:
     type: complex
     vlen: '1'
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [1024, 280.0]
     rotation: 180
     state: enabled
@@ -143,6 +166,9 @@ blocks:
     type: byte
     vlen: '1'
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [80, 384.0]
     rotation: 180
     state: enabled
@@ -158,6 +184,9 @@ blocks:
     minoutbuf: '0'
     transmission_mode: T8k
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [344, 372.0]
     rotation: 180
     state: enabled
@@ -173,6 +202,9 @@ blocks:
     maxoutbuf: '0'
     minoutbuf: '0'
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [360, 484.0]
     rotation: 0
     state: enabled
@@ -189,6 +221,9 @@ blocks:
     minoutbuf: '0'
     transmission_mode: T8k
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [1024, 356.0]
     rotation: 180
     state: enabled
@@ -210,6 +245,9 @@ blocks:
     transmission_mode: T8k
     type: complex
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [1024, 12.0]
     rotation: 0
     state: enabled
@@ -223,6 +261,9 @@ blocks:
     minoutbuf: '0'
     nsize: '8'
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [872, 500]
     rotation: 0
     state: enabled
@@ -240,6 +281,9 @@ blocks:
     snr: '30'
     type: complex
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [392, 52.0]
     rotation: 0
     state: enabled
@@ -260,7 +304,10 @@ blocks:
     s: '51'
     t: '8'
   states:
-    coordinate: [648, 444.0]
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [672, 484.0]
     rotation: 0
     state: enabled
 - name: dtv_dvbt_symbol_inner_interleaver_0
@@ -274,6 +321,9 @@ blocks:
     minoutbuf: '0'
     transmission_mode: T8k
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [680, 372.0]
     rotation: 180
     state: enabled
@@ -291,6 +341,9 @@ blocks:
     minoutbuf: '0'
     type: b
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [80, 476.0]
     rotation: 0
     state: enabled
@@ -309,6 +362,9 @@ blocks:
     type: complex
     window: window.rectangular(8192)
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [688, 44.0]
     rotation: 0
     state: enabled
@@ -398,7 +454,10 @@ blocks:
     ymax: '1.5'
     ymin: '-1.5'
   states:
-    coordinate: [672, 188.0]
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [672, 176.0]
     rotation: 180
     state: disabled
 - name: qtgui_const_sink_x_0_0
@@ -487,6 +546,9 @@ blocks:
     ymax: '1.5'
     ymin: '-1.5'
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [672, 268.0]
     rotation: 180
     state: enabled
@@ -542,6 +604,7 @@ blocks:
     minoutbuf: '0'
     name: '""'
     nconnections: '1'
+    norm_window: 'False'
     showports: 'True'
     tr_chan: '0'
     tr_level: '0.0'
@@ -564,9 +627,13 @@ blocks:
     ymax: '-10'
     ymin: '-170'
   states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
     coordinate: [392, 212.0]
     rotation: 0
     state: enabled
+
 connections:
 - [blocks_file_source_0_0, '0', blocks_throttle2_0, '0']
 - [blocks_throttle2_0, '0', dtv_dvbt_ofdm_sym_acquisition_0, '0']
@@ -586,5 +653,7 @@ connections:
 - [dtv_dvbt_viterbi_decoder_0, '0', dtv_dvbt_convolutional_deinterleaver_0, '0']
 - [fft_vxx_0, '0', blocks_vector_to_stream_0, '0']
 - [fft_vxx_0, '0', dtv_dvbt_demod_reference_signals_0, '0']
+
 metadata:
   file_format: 1
+  grc_version: 3.10.12.0

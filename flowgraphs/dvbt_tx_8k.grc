@@ -4,14 +4,14 @@ options:
     catch_exceptions: 'True'
     category: Custom
     cmake_opt: ''
-    comment: Rebuilt from the project report. Based on the GNU Radio gr-dtv example dvbt_tx_8k.grc (GPL-3.0-or-later).
+    comment: ''
     copyright: ''
     description: ''
     gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
     hier_block_src_path: '.:'
-    id: dvbt_tx_8k
+    id: dvbt_tx_demo
     max_nouts: '0'
     output_language: python
     placement: (0,0)
@@ -22,7 +22,8 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: DVB-T transmitter, 8K, 16-QAM, file output
+    title: ''
+    window_size: (1000,1000)
   states:
     bus_sink: false
     bus_source: false
@@ -30,12 +31,13 @@ options:
     coordinate: [8, 12]
     rotation: 0
     state: enabled
+
 blocks:
 - name: center_freq
   id: variable
   parameters:
     comment: ''
-    value: 2.48e9
+    value: 248e7
   states:
     bus_sink: false
     bus_source: false
@@ -73,7 +75,25 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [112, 76.0]
+    coordinate: [144, 80.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_0
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: output_received.ts
+    type: complex
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1152, 448.0]
     rotation: 0
     state: enabled
 - name: blocks_file_source_0
@@ -95,7 +115,28 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [300, 60.0]
+    coordinate: [352, 60.0]
+    rotation: 0
+    state: enabled
+- name: blocks_throttle2_0
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [600, 80.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_cyclic_prefixer_0
@@ -166,7 +207,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [720, 92.0]
+    coordinate: [808, 72.0]
     rotation: 0
     state: enabled
 - name: dtv_dvbt_inner_coder_0
@@ -272,45 +313,7 @@ blocks:
     coordinate: [64, 228.0]
     rotation: 180
     state: enabled
-- name: blocks_throttle2_0
-  id: blocks_throttle2
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    ignoretag: 'True'
-    limit: auto
-    maximum: '0.1'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    samples_per_second: samp_rate
-    type: byte
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [530, 76.0]
-    rotation: 0
-    state: enabled
-- name: blocks_file_sink_0
-  id: blocks_file_sink
-  parameters:
-    affinity: ''
-    alias: ''
-    append: 'False'
-    comment: Complex I/Q samples, despite the .ts name used in the report
-    file: output_received.ts
-    type: complex
-    unbuffered: 'False'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1024, 444.0]
-    rotation: 0
-    state: enabled
+
 connections:
 - [blocks_file_source_0, '0', blocks_throttle2_0, '0']
 - [blocks_throttle2_0, '0', dtv_dvbt_energy_dispersal_0, '0']
@@ -323,5 +326,7 @@ connections:
 - [dtv_dvbt_reed_solomon_enc_0, '0', dtv_dvbt_convolutional_interleaver_0, '0']
 - [dtv_dvbt_reference_signals_0, '0', digital_ofdm_cyclic_prefixer_0, '0']
 - [dtv_dvbt_symbol_inner_interleaver_0, '0', dtv_dvbt_map_0, '0']
+
 metadata:
   file_format: 1
+  grc_version: 3.10.12.0

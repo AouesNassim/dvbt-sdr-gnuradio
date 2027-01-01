@@ -5,7 +5,7 @@ A software DVB-T chain that takes an MPEG-2 video file, turns it into an 8K-mode
 Lab mini-project for the *SDR-based Design for RadioCom* course at USTHB, by **Nassim Aoues** and **Yanis Bouazzi**.
 
 ![Received 16-QAM constellation](images/constellation-16qam.png)
-*16-QAM constellation from our combined transmit and receive flowgraph: 16 clear clusters.*
+*16-QAM constellation received through the USRP: 16 clear clusters.*
 
 ## Settings
 
@@ -31,17 +31,25 @@ The 4 MHz bandwidth and 2.48 GHz frequency are lab choices. Broadcast DVB-T uses
 
 ![Receiver flowgraph](images/receiver.png)
 
+**Combined version:** both chains in one flowgraph, sending and receiving through a USRP B210. Greyed-out blocks are disabled.
+
+![Combined flowgraph with USRP blocks](images/combined-usrp.png)
+
 ## Tests
 
 1. **File loopback:** the receiver reads the I/Q file written by the transmitter. There is no noise or multipath, so any error comes from the chain itself.
-2. **Combined flowgraph:** transmitter and receiver in one window, with gain controls.
-3. **Radio hardware:** a USRP B210, with one antenna on TX/RX and one on RX2.
+2. **Radio hardware:** the combined flowgraph with a USRP B210, one antenna on TX/RX and one on RX2, with gain controls for each side.
 
-We checked the output for MPEG sync bytes every 188 bytes, then played the recovered video. We did not measure bit error rate against signal-to-noise ratio, which would be the next step.
+We checked the output for MPEG sync bytes every 188 bytes, then played the recovered video.
+
+**What we would improve:**
+
+- The computer sometimes could not keep up with the USRP: the log shows occasional overflows and underflows, which means lost samples.
+- We did not measure bit error rate against signal-to-noise ratio.
 
 ## Run it
 
-You need GNU Radio 3.10 with `gr-dtv`, and FFmpeg to prepare a video.
+You need GNU Radio 3.10 with `gr-dtv`, and FFmpeg to prepare a video. The USRP version also needs UHD and a USRP.
 
 1. Create the input video in the `flowgraphs` folder:
    ```bash
@@ -50,13 +58,21 @@ You need GNU Radio 3.10 with `gr-dtv`, and FFmpeg to prepare a video.
 2. Open `dvbt_tx_8k.grc` in GNU Radio Companion and run it from that folder. The video loops, so stop it after a few seconds: the I/Q file grows quickly.
 3. Run `dvbt_rx_8k.grc`, then play `reception_output.ts`.
 
-`output_received.ts` holds I/Q samples, not video. We kept the name used in our report.
+For the USRP version, run `DVBT_Tx_Rx.grc` instead. **It transmits a radio signal**, so check your local rules first, or connect TX to RX with a cable and a suitable attenuator.
+
+`output_received.ts` holds I/Q samples, not video.
 
 ## About the flowgraphs
 
-These two files were rebuilt from the settings and screenshots in our report, because the original project files were not kept with it. They have been checked against the GNU Radio 3.10 block definitions, but **this rebuilt version has not been run yet**. The USRP and combined flowgraphs are not included.
+| File | Purpose |
+|---|---|
+| `dvbt_tx_8k.grc` | Transmitter, writes an I/Q file |
+| `dvbt_rx_8k.grc` | Receiver, reads that file |
+| `DVBT_Tx_Rx.grc` | Both together, through a USRP B210 |
 
-They are based on the `dvbt_tx_8k.grc` and `dvbt_rx_8k.grc` examples in [GNU Radio's gr-dtv](https://github.com/gnuradio/gnuradio/tree/maint-3.10/gr-dtv/examples). We changed the constellation, bandwidth and frequency, and replaced the radio output with a file so the chain runs without hardware.
+These are our project files with two changes: file paths are now relative, and the USRP frequency in `DVBT_Tx_Rx.grc` is corrected. In our original file, both USRP blocks were left at 0 instead of using the 2.48 GHz setting, so our hardware test did not run at the planned frequency. The corrected version has not been tested on hardware yet.
+
+They are based on the `dvbt_tx_8k.grc` and `dvbt_rx_8k.grc` examples in [GNU Radio's gr-dtv](https://github.com/gnuradio/gnuradio/tree/maint-3.10/gr-dtv/examples). We changed the constellation, bandwidth and frequency, added the file loopback, and combined both chains for the USRP.
 
 ## References
 
